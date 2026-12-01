@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
-import { Sparkles, Heart, ArrowRight, Check } from 'lucide-react';
+import { Sparkles, Heart, ArrowRight, Check, ZoomIn } from 'lucide-react';
 import { sendNewsletterToTelegram, TELEGRAM_CONFIG } from '../utils/telegramService';
+import QrZoomModal from './QrZoomModal';
 
 export default function Footer() {
   const { t } = useApp();
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [qrZoomOpen, setQrZoomOpen] = useState(false);
 
   const handleSubscribe = async (e) => {
     e.preventDefault();
@@ -100,7 +102,12 @@ export default function Footer() {
             <span className="newsletter-success-tag">{t('footerNewsSuccess')}</span>
           )}
 
-          <div className="qr-footer-box">
+          <button
+            type="button"
+            className="qr-footer-box"
+            onClick={() => setQrZoomOpen(true)}
+            title={t('qrTitle')}
+          >
             <div className="qr-footer-thumb">
               <img src="/qr-code.png" alt="FUTURE ME QR Code" />
             </div>
@@ -108,7 +115,10 @@ export default function Footer() {
               <strong>{t('qrTitle')}</strong>
               <span>futureme7.netlify.app</span>
             </div>
-          </div>
+            <ZoomIn size={16} className="qr-footer-zoom-icon" />
+          </button>
+
+          <QrZoomModal isOpen={qrZoomOpen} onClose={() => setQrZoomOpen(false)} />
         </div>
       </div>
 

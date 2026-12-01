@@ -6,6 +6,7 @@ import CareerCard from '../components/CareerCard';
 import Modal from '../components/Modal';
 import CareerDetailContent from '../components/CareerDetailContent';
 import DynamicIcon from '../components/DynamicIcon';
+import QrZoomModal from '../components/QrZoomModal';
 import { CAREERS_DATA, CATEGORIES } from '../data/careersData';
 import { getLocalizedCategoryName } from '../data/careerTranslations';
 import { TESTIMONIALS_DATA, HOW_IT_WORKS_STEPS, getTestimonials, getHowItWorksSteps } from '../data/testimonialsData';
@@ -25,12 +26,14 @@ import {
   Send,
   Zap,
   QrCode,
-  Download
+  Download,
+  ZoomIn
 } from 'lucide-react';
 
 export default function Home() {
   const { t, language, showToast } = useApp();
   const [selectedCareerModal, setSelectedCareerModal] = useState(null);
+  const [qrZoomOpen, setQrZoomOpen] = useState(false);
   const [activeCategoryTab, setActiveCategoryTab] = useState('all');
   const [featuredOffset, setFeaturedOffset] = useState(0);
 
@@ -403,18 +406,38 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Gorgeous Cosmic QR Code Showcase */}
-            <div className="qr-showcase-card">
-              <div className="qr-image-frame">
-                <img src="/qr-code.png" alt="FUTURE ME QR Code — https://futureme7.netlify.app" className="qr-code-img" />
-              </div>
-              <div className="qr-showcase-info">
-                <div className="editorial-pill-badge" style={{ marginBottom: '10px' }}>
+            {/* Sleek Cosmic QR Scanner Portal */}
+            <div className="qr-cosmic-portal">
+              <div className="qr-portal-glow" aria-hidden="true"></div>
+
+              <button
+                type="button"
+                className="qr-scanner-frame"
+                onClick={() => setQrZoomOpen(true)}
+                aria-label={t('qrTitle')}
+              >
+                <span className="qr-corner tl"></span>
+                <span className="qr-corner tr"></span>
+                <span className="qr-corner bl"></span>
+                <span className="qr-corner br"></span>
+                <span className="qr-scan-beam"></span>
+
+                <div className="qr-white-card">
+                  <img src="/qr-code.png" alt="FUTURE ME QR Code — https://futureme7.netlify.app" className="qr-code-img" />
+                </div>
+
+                <span className="qr-zoom-hint">
+                  <ZoomIn size={14} />
+                </span>
+              </button>
+
+              <div className="qr-portal-meta">
+                <div className="editorial-pill-badge" style={{ marginBottom: '8px' }}>
                   <QrCode size={14} />
                   <span>{t('qrBadge')}</span>
                 </div>
                 <h3 className="qr-showcase-title">{t('qrTitle')}</h3>
-                <p className="qr-showcase-desc">{t('qrDesc')}</p>
+                <p className="qr-showcase-desc" style={{ marginBottom: '14px' }}>{t('qrDesc')}</p>
                 <div className="qr-showcase-actions">
                   <span className="qr-url-chip">https://futureme7.netlify.app</span>
                   <a href="/qr-code.png" download="future-me-qr.png" className="btn-glass-secondary">
@@ -424,6 +447,8 @@ export default function Home() {
                 </div>
               </div>
             </div>
+
+            <QrZoomModal isOpen={qrZoomOpen} onClose={() => setQrZoomOpen(false)} />
           </div>
         </div>
       </section>
