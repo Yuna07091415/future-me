@@ -211,7 +211,11 @@ export const TRANSLATIONS = {
     goalsProgressLabel: 'Rivojlanish ko‘rsatkichi:',
     favBadge: 'Saqlanganlar',
     favViewPlan: 'Rejani ko‘rish',
-    favRemove: 'O‘chirish'
+    favRemove: 'O‘chirish',
+    qrBadge: 'Mobil Kirish',
+    qrTitle: 'Telefondan Skanerlang',
+    qrDesc: 'QR kodni skanerlab, FUTURE ME platformasini telefoningizda darhol oching.',
+    qrDownload: 'QR Kodni Yuklab Olish'
   },
 
   en: {
@@ -426,7 +430,11 @@ export const TRANSLATIONS = {
     goalsProgressLabel: 'Completion rate:',
     favBadge: 'Bookmarked',
     favViewPlan: 'View Plan',
-    favRemove: 'Remove'
+    favRemove: 'Remove',
+    qrBadge: 'Mobile Access',
+    qrTitle: 'Scan on Your Phone',
+    qrDesc: 'Scan the QR code to open FUTURE ME instantly on your mobile device.',
+    qrDownload: 'Download QR Code'
   },
 
   ru: {
@@ -641,6 +649,10 @@ export const TRANSLATIONS = {
     goalsProgressLabel: 'Прогресс выполнения:',
     favBadge: 'Сохраненные',
     favViewPlan: 'Смотреть план',
-    favRemove: 'Удалить'
+    favRemove: 'Удалить',
+    qrBadge: 'Мобильный Доступ',
+    qrTitle: 'Сканируйте с Телефона',
+    qrDesc: 'Отсканируйте QR-код, чтобы мгновенно открыть FUTURE ME на смартфоне.',
+    qrDownload: 'Скачать QR-код'
   }
 };

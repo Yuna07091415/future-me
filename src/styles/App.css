@@ -1752,6 +1752,143 @@
 }
 
 /* ========================================================
+   QR CODE SHOWCASE CARD (HOME & FOOTER)
+   ======================================================== */
+.qr-showcase-card {
+  margin-top: 32px;
+  padding: 24px 28px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  box-shadow: 0 12px 35px rgba(244, 114, 182, 0.1);
+}
+
+.qr-image-frame {
+  width: 148px;
+  height: 164px;
+  padding: 10px;
+  background: #FFFFFF;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25), 0 0 22px rgba(244, 114, 182, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.qr-showcase-card:hover .qr-image-frame {
+  transform: scale(1.04);
+}
+
+.qr-code-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.qr-showcase-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.qr-showcase-title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.qr-showcase-desc {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin-bottom: 16px;
+}
+
+.qr-showcase-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.qr-url-chip {
+  padding: 8px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent-terracotta);
+}
+
+.qr-footer-box {
+  margin-top: 20px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.qr-footer-thumb {
+  width: 54px;
+  height: 60px;
+  padding: 4px;
+  background: #FFFFFF;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.qr-footer-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.qr-footer-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.qr-footer-text strong {
+  font-size: 0.85rem;
+  color: #FFFFFF;
+}
+
+.qr-footer-text span {
+  font-size: 0.76rem;
+  color: var(--accent-terracotta);
+}
+
+@media (max-width: 768px) {
+  .qr-showcase-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 22px 18px;
+  }
+
+  .qr-showcase-info {
+    align-items: center;
+  }
+
+  .qr-showcase-actions {
+    justify-content: center;
+  }
+}
+
+/* ========================================================
    DISCOVER (QUIZ), RESULTS, CAREERS & ROADMAP PAGES
    ======================================================== */
 .discover-page-root,
@@ -2954,6 +3091,174 @@
 
 .career-dropdown-select:focus {
   border-color: var(--accent-terracotta);
+}
+
+/* Custom Cosmic Glassmorphism Career Dropdown */
+.custom-career-dropdown {
+  position: relative;
+  width: 100%;
+  min-width: 310px;
+}
+
+.custom-career-select-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-align: left;
+}
+
+.custom-career-select-btn:hover,
+.custom-career-select-btn.open {
+  border-color: var(--accent-terracotta);
+  box-shadow: 0 0 22px rgba(244, 114, 182, 0.2);
+}
+
+.select-btn-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.select-career-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.select-career-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.select-career-name {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.select-career-cat {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.select-chevron {
+  color: var(--text-secondary);
+  transition: transform 0.25s ease;
+  flex-shrink: 0;
+}
+
+.select-chevron.rotated {
+  transform: rotate(180deg);
+  color: var(--accent-terracotta);
+}
+
+.custom-career-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 100%;
+  min-width: 320px;
+  max-height: 340px;
+  overflow-y: auto;
+  background: rgba(13, 8, 25, 0.96);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-lg);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 30px rgba(244, 114, 182, 0.15);
+  z-index: 90;
+  animation: dropdownFadeIn 0.18s ease-out;
+}
+
+[data-theme="light"] .custom-career-dropdown-menu {
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14);
+}
+
+@keyframes dropdownFadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.custom-career-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.18s ease;
+}
+
+.custom-career-option:hover {
+  background: var(--bg-glass-strong);
+  border-color: var(--border-subtle);
+  transform: translateX(3px);
+}
+
+.custom-career-option.selected {
+  background: var(--pill-warm-bg);
+  border-color: var(--border-warm);
+}
+
+.option-career-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.option-career-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.option-career-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.option-career-cat {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.option-check-icon {
+  color: var(--accent-terracotta);
+  flex-shrink: 0;
 }
 
 .selected-career-banner {

@@ -23,7 +23,9 @@ import {
   MapPin,
   Phone,
   Send,
-  Zap
+  Zap,
+  QrCode,
+  Download
 } from 'lucide-react';
 
 export default function Home() {
@@ -398,6 +400,28 @@ export default function Home() {
               <div className="contact-badge-item">
                 <Phone size={16} />
                 <span>+998 71 200 00 00</span>
+              </div>
+            </div>
+
+            {/* Gorgeous Cosmic QR Code Showcase */}
+            <div className="qr-showcase-card">
+              <div className="qr-image-frame">
+                <img src="/qr-code.png" alt="FUTURE ME QR Code — https://futureme7.netlify.app" className="qr-code-img" />
+              </div>
+              <div className="qr-showcase-info">
+                <div className="editorial-pill-badge" style={{ marginBottom: '10px' }}>
+                  <QrCode size={14} />
+                  <span>{t('qrBadge')}</span>
+                </div>
+                <h3 className="qr-showcase-title">{t('qrTitle')}</h3>
+                <p className="qr-showcase-desc">{t('qrDesc')}</p>
+                <div className="qr-showcase-actions">
+                  <span className="qr-url-chip">https://futureme7.netlify.app</span>
+                  <a href="/qr-code.png" download="future-me-qr.png" className="btn-glass-secondary">
+                    <Download size={15} />
+                    <span>{t('qrDownload')}</span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>

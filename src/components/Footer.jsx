@@ -99,6 +99,16 @@ export default function Footer() {
           {subscribed && (
             <span className="newsletter-success-tag">{t('footerNewsSuccess')}</span>
           )}
+
+          <div className="qr-footer-box">
+            <div className="qr-footer-thumb">
+              <img src="/qr-code.png" alt="FUTURE ME QR Code" />
+            </div>
+            <div className="qr-footer-text">
+              <strong>{t('qrTitle')}</strong>
+              <span>futureme7.netlify.app</span>
+            </div>
+          </div>
         </div>
       </div>
 

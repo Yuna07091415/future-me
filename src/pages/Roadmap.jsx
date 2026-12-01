@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import GoalCard from '../components/GoalCard';
@@ -19,7 +19,9 @@ import {
   Bookmark, 
   ArrowRight, 
   Sparkles, 
-  Zap
+  Zap,
+  ChevronDown,
+  Check
 } from 'lucide-react';
 
 export default function Roadmap() {
@@ -43,6 +45,18 @@ export default function Roadmap() {
   const [isAddGoalModalOpen, setIsAddGoalModalOpen] = useState(false);
   const [selectedCareerModal, setSelectedCareerModal] = useState(null);
   const [goalFilter, setGoalFilter] = useState('all'); // all, active, completed
+  const [careerMenuOpen, setCareerMenuOpen] = useState(false);
+  const careerDropdownRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (careerDropdownRef.current && !careerDropdownRef.current.contains(event.target)) {
+        setCareerMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   // New goal form state
   const [newTitle, setNewTitle] = useState('');
@@ -187,26 +201,73 @@ export default function Roadmap() {
               </p>
             </div>
 
-            {/* Career Selector Dropdown */}
-            <div className="career-select-wrapper">
-              <label htmlFor="career-select" className="career-select-label">
+            {/* Custom Cosmic Glass Career Selector Dropdown */}
+            <div className="career-select-wrapper" ref={careerDropdownRef}>
+              <label className="career-select-label">
                 {t('careerSelectPrompt')}
               </label>
-              <select
-                id="career-select"
-                className="career-dropdown-select"
-                value={selectedCareerId}
-                onChange={(e) => setSelectedCareerId(e.target.value)}
-              >
-                {CAREERS_DATA.map((c) => {
-                  const locC = getLocalizedCareer(c, language);
-                  return (
-                    <option key={c.id} value={c.id}>
-                      {locC.title} ({locC.category})
-                    </option>
-                  );
-                })}
-              </select>
+              <div className="custom-career-dropdown">
+                <button
+                  type="button"
+                  className={`custom-career-select-btn ${careerMenuOpen ? 'open' : ''}`}
+                  onClick={() => setCareerMenuOpen((prev) => !prev)}
+                  aria-expanded={careerMenuOpen}
+                >
+                  <div className="select-btn-left">
+                    <span
+                      className="select-career-icon"
+                      style={{
+                        backgroundColor: `${selectedCareer.accentColor || '#F472B6'}20`,
+                        color: selectedCareer.accentColor || '#F472B6'
+                      }}
+                    >
+                      <DynamicIcon name={selectedCareer.iconName} size={17} />
+                    </span>
+                    <div className="select-career-text">
+                      <span className="select-career-name">{localizedSelectedCareer.title}</span>
+                      <span className="select-career-cat">{localizedSelectedCareer.category}</span>
+                    </div>
+                  </div>
+                  <ChevronDown size={18} className={`select-chevron ${careerMenuOpen ? 'rotated' : ''}`} />
+                </button>
+
+                {careerMenuOpen && (
+                  <div className="custom-career-dropdown-menu" role="listbox">
+                    {CAREERS_DATA.map((c) => {
+                      const locC = getLocalizedCareer(c, language);
+                      const isSelected = c.id === selectedCareerId;
+                      return (
+                        <button
+                          key={c.id}
+                          type="button"
+                          role="option"
+                          aria-selected={isSelected}
+                          className={`custom-career-option ${isSelected ? 'selected' : ''}`}
+                          onClick={() => {
+                            setSelectedCareerId(c.id);
+                            setCareerMenuOpen(false);
+                          }}
+                        >
+                          <span
+                            className="option-career-icon"
+                            style={{
+                              backgroundColor: `${c.accentColor || '#F472B6'}20`,
+                              color: c.accentColor || '#F472B6'
+                            }}
+                          >
+                            <DynamicIcon name={c.iconName} size={16} />
+                          </span>
+                          <div className="option-career-info">
+                            <span className="option-career-title">{locC.title}</span>
+                            <span className="option-career-cat">{locC.category}</span>
+                          </div>
+                          {isSelected && <Check size={16} className="option-check-icon" />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
 
